@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The King — Pizzería Kebab · Bellreguard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --gold:#D4A017;--gold2:#F5C842;--dark:#0C0A07;--bg:#0F0D09;
+  --card:#181510;--card2:#1E1A13;--text:#F2EDD7;--muted:#8A7F68;
+  --border:#2A2418;--red:#B5272A;--cream:#F2EDD7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(12,10,7,0.96);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo .crown{font-size:22px}
+.nav-logo .wordmark{
+  font-family:'Playfair Display',serif;font-size:22px;
+  font-weight:900;letter-spacing:3px;color:var(--gold);
+  text-transform:uppercase;
+}
+.nav-logo .sub{font-size:9px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;display:block;margin-top:-2px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-weight:600;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:var(--gold);color:#0C0A07;
+  padding:9px 22px;border-radius:4px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;transition:all .2s;
+}
+.nav-cta:hover{background:var(--gold2);transform:scale(1.03)}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:80px 24px 60px;
+  text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 20%,rgba(212,160,23,0.13) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 40% at 20% 80%,rgba(181,39,42,0.10) 0%,transparent 60%),
+    var(--bg);
+}
+.hero-pattern{
+  position:absolute;inset:0;z-index:1;opacity:0.04;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(212,160,23,0.5) 40px,rgba(212,160,23,0.5) 41px),
+  repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(212,160,23,0.5) 40px,rgba(212,160,23,0.5) 41px);
+}
+.hero-crown{
+  position:relative;z-index:2;font-size:64px;
+  animation:fadeUp .5s ease both;margin-bottom:16px;
+  filter:drop-shadow(0 0 30px rgba(212,160,23,0.5));
+}
+.hero-eyebrow{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(212,160,23,0.1);border:1px solid rgba(212,160,23,0.25);
+  color:var(--gold);padding:6px 20px;border-radius:2px;
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .6s .05s ease both;
+}
+.hero-title{
+  position:relative;z-index:2;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(72px,14vw,160px);
+  font-weight:900;line-height:0.85;letter-spacing:-1px;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-title .t1{display:block;color:var(--cream)}
+.hero-title .t2{display:block;color:var(--gold);font-style:italic}
+.hero-tagline{
+  position:relative;z-index:2;
+  font-size:clamp(13px,2vw,17px);color:var(--muted);
+  max-width:480px;margin:24px auto 40px;line-height:1.7;
+  letter-spacing:.3px;animation:fadeUp .7s .15s ease both;
+}
+.hero-tagline strong{color:var(--text)}
+.hero-actions{
+  position:relative;z-index:2;display:flex;gap:14px;
+  flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .7s .2s ease both;
+}
+.btn-gold{
+  background:var(--gold);color:#0C0A07;
+  padding:14px 36px;border-radius:4px;text-decoration:none;
+  font-weight:700;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;transition:all .2s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,160,23,0.35)}
+.btn-outline{
+  background:transparent;color:var(--text);
+  padding:14px 36px;border-radius:4px;text-decoration:none;
+  font-weight:600;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;border:1px solid var(--border);
+  transition:all .2s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-pills{
+  position:relative;z-index:2;display:flex;gap:12px;
+  flex-wrap:wrap;justify-content:center;margin-top:48px;
+  animation:fadeUp .7s .25s ease both;
+}
+.pill{
+  background:var(--card);border:1px solid var(--border);
+  padding:8px 18px;border-radius:100px;
+  font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.5px;
+}
+.pill strong{color:var(--gold)}
+.hero-divider{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.3;
+}
+
+/* SECTION */
+section{padding:100px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:16px;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,64px);font-weight:900;
+  line-height:1;letter-spacing:-.5px;margin-bottom:12px;
+}
+.section-title em{color:var(--gold);font-style:italic}
+.section-sub{font-size:15px;color:var(--muted);max-width:540px;line-height:1.7}
+
+/* INFO */
+#info{background:#0A0806}
+.info-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;margin-top:48px;
+  border:1px solid var(--border);border-radius:8px;overflow:hidden;
+}
+.info-cell{
+  background:var(--card);padding:28px 24px;
+  transition:background .2s;
+}
+.info-cell:hover{background:var(--card2)}
+.info-cell .ic{font-size:28px;margin-bottom:12px}
+.info-cell h3{
+  font-size:10px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
+}
+.info-cell p{font-size:14px;line-height:1.7;color:var(--text)}
+.info-cell p small{color:var(--muted);font-size:12px}
+
+/* MENU */
+#carta{background:var(--bg)}
+.menu-nav{
+  display:flex;gap:4px;flex-wrap:wrap;
+  margin:40px 0 32px;
+  border-bottom:1px solid var(--border);padding-bottom:0;
+}
+.m-tab{
+  padding:10px 22px;background:transparent;
+  border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;margin-bottom:-1px;
+  font-family:'DM Sans',sans-serif;
+}
+.m-tab:hover{color:var(--text)}
+.m-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:12px;
+}
+.menu-section{display:none}
+.menu-section.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mi{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:18px 18px 16px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:14px;transition:border-color .2s,transform .15s;
+}
+.mi:hover{border-color:rgba(212,160,23,0.4);transform:translateY(-1px)}
+.mi-info{flex:1}
+.mi-info h4{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--cream)}
+.mi-info p{font-size:12px;color:var(--muted);line-height:1.5}
+.mi-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:2px}
+.tag-star{background:rgba(212,160,23,0.15);color:var(--gold)}
+.tag-hot{background:rgba(181,39,42,0.15);color:#e07070}
+.tag-veg{background:rgba(74,180,74,0.12);color:#7ed97e}
+.mi-price{
+  font-family:'Playfair Display',serif;font-size:22px;
+  font-weight:700;color:var(--gold);white-space:nowrap;line-height:1;
+}
+
+/* DELIVERY */
+#pedido{background:#0A0806}
+.delivery-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;margin-top:40px;
+}
+.d-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:28px 20px;text-align:center;
+  text-decoration:none;transition:all .2s;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.d-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.d-card .d-ic{font-size:36px}
+.d-card h4{font-size:14px;font-weight:700;color:var(--text)}
+.d-card p{font-size:12px;color:var(--muted)}
+
+/* QR */
+#qr{background:var(--bg)}
+.qr-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.qr-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:40px 32px;text-align:center;
+}
+.qr-card.gold{border-color:rgba(212,160,23,.35)}
+.qr-card.red{border-color:rgba(181,39,42,.35)}
+.qr-box{
+  width:180px;height:180px;margin:0 auto 24px;
+  background:#fff;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  padding:8px;overflow:hidden;
+}
+.qr-box canvas,.qr-box img{width:100%!important;height:100%!important}
+.qr-card h3{
+  font-family:'Playfair Display',serif;font-size:24px;
+  font-weight:700;margin-bottom:10px;
+}
+.qr-card p{font-size:13px;color:var(--muted);line-height:1.7}
+.qr-dl{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;padding:10px 22px;
+  border:1px solid var(--border);border-radius:4px;
+  color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px;
+  cursor:pointer;background:transparent;font-family:'DM Sans',sans-serif;
+  text-transform:uppercase;transition:all .2s;
+}
+.qr-dl:hover{border-color:var(--gold);color:var(--gold)}
+
+/* REVIEWS */
+#resenas{background:#0A0806}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:40px}
+.rev-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 20px}
+.rev-stars{color:var(--gold);font-size:16px;margin-bottom:10px}
+.rev-text{font-size:13px;color:var(--text);line-height:1.7;font-style:italic;margin-bottom:14px}
+.rev-author{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.5px}
+
+/* HORARIOS */
+#horarios{background:var(--bg)}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.h-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 20px;border-bottom:1px solid var(--border);font-size:14px;
+}
+.h-row:first-child{border-top:1px solid var(--border)}
+.h-row .day{font-weight:600;color:var(--text)}
+.h-row .time{color:var(--muted)}
+.h-row .time.late{color:#7ed97e;font-weight:700}
+.h-row.hoy{background:rgba(212,160,23,0.05)}
+.h-row.hoy .day{color:var(--gold)}
+.map-box{border-radius:8px;overflow:hidden;border:1px solid var(--border);height:360px}
+.map-box iframe{width:100%;height:100%;border:none}
+
+/* FOOTER */
+footer{background:#070603;border-top:1px solid var(--border);padding:64px 24px 40px}
+.foot-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px}
+.foot-brand .logo{
+  font-family:'Playfair Display',serif;font-size:32px;
+  font-weight:900;color:var(--gold);letter-spacing:3px;
+  margin-bottom:12px;
+}
+.foot-brand p{font-size:13px;color:var(--muted);line-height:1.8;max-width:260px}
+.foot-col h4{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:8px}
+.foot-col ul li a,.foot-col ul li span{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.foot-col ul li a:hover{color:var(--cream)}
+.foot-bottom{
+  max-width:1100px;margin:36px auto 0;padding-top:24px;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  font-size:12px;color:var(--muted);
+}
+
+/* ANIM */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{padding:0 16px}
+  .nav-links{display:none}
+  .hours-grid,.qr-wrap,.foot-inner{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;gap:8px;text-align:center}
+  section{padding:64px 16px}
+  .info-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="crown">👑</span>
+    <div>
+      <div class="wordmark">The King</div>
+      <span class="sub">Bellreguard · Valencia</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#carta">Carta</a>
+    <a href="#pedido">Pedir</a>
+    <a href="#qr">QR</a>
+    <a href="#horarios">Horarios</a>
+  </div>
+  <a href="tel:+34632418730" class="nav-cta">📞 Llamar</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-crown">👑</div>
+  <div class="hero-eyebrow">Premium Quality · Bellreguard · Valencia</div>
+  <h1 class="hero-title">
+    <span class="t1">THE</span>
+    <span class="t2">KING</span>
+  </h1>
+  <p class="hero-tagline">
+    <strong>Pizzería Kebab de referencia en Bellreguard.</strong><br>
+    Kebabs, pizzas artesanas, tacos y entrantes.<br>
+    Av. de la Mar 17, Bajo — con servicio a domicilio.
+  </p>
+  <div class="hero-actions">
+    <a href="#carta" class="btn-gold">👑 Ver la Carta</a>
+    <a href="#pedido" class="btn-outline">🛵 Pedir Online</a>
+  </div>
+  <div class="hero-pills">
+    <span class="pill">📍 <strong>Bellreguard</strong></span>
+    <span class="pill">🍕 Pizzas 33 y 40 cm</span>
+    <span class="pill">🌯 Kebabs Halal</span>
+    <span class="pill">🛵 Glovo · Uber Eats</span>
+    <span class="pill">💳 Tarjeta aceptada</span>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Dónde Estamos</span>
+      <h2 class="section-title">Tu <em>destino</em> en Bellreguard</h2>
+    </div>
+    <div class="info-grid reveal">
+      <div class="info-cell">
+        <div class="ic">📍</div>
+        <h3>Dirección</h3>
+        <p>Avenida de la Mar, 17, Bajo<br>46713 Bellreguard, Valencia<br><small>Zona centro, fácil aparcamiento</small></p>
+      </div>
+      <div class="info-cell">
+        <div class="ic">📞</div>
+        <h3>Teléfono</h3>
+        <p><a href="tel:+34632418730" style="color:var(--text);text-decoration:none">+34 632 41 87 30</a><br><small>Llamadas y pedidos directos</small></p>
+      </div>
+      <div class="info-cell">
+        <div class="ic">🛵</div>
+        <h3>Delivery</h3>
+        <p>Glovo · Uber Eats<br><small>Pedido online con seguimiento</small></p>
+      </div>
+      <div class="info-cell">
+        <div class="ic">💳</div>
+        <h3>Pago</h3>
+        <p>Efectivo y tarjeta<br><small>Visa, Mastercard, contactless</small></p>
+      </div>
+      <div class="info-cell">
+        <div class="ic">🌙</div>
+        <h3>Horario</h3>
+        <p>Todos los días<br><small>Consultar horario completo ↓</small></p>
+      </div>
+      <div class="info-cell">
+        <div class="ic">👨‍👩‍👧</div>
+        <h3>Ambiente</h3>
+        <p>Familiar y acogedor<br><small>Servicio atento y cercano</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Nuestra Carta</span>
+      <h2 class="section-title">Cocina con <em>alma</em></h2>
+      <p class="section-sub">Carta completa con precios reales. Pizzas artesanas, kebabs al espeto, entrantes y mucho más.</p>
+    </div>
+    <div class="menu-nav">
+      <button class="m-tab active" onclick="showTab('kebabs',this)">🌯 Kebabs</button>
+      <button class="m-tab" onclick="showTab('tacos',this)">🌮 Tacos</button>
+      <button class="m-tab" onclick="showTab('pizzas33',this)">🍕 Pizzas 33cm</button>
+      <button class="m-tab" onclick="showTab('pizzas40',this)">🍕 Pizzas 40cm</button>
+      <button class="m-tab" onclick="showTab('entrantes',this)">🍟 Entrantes</button>
+      <button class="m-tab" onclick="showTab('salsas',this)">🥣 Salsas</button>
+      <button class="m-tab" onclick="showTab('bebidas',this)">🥤 Bebidas</button>
+    </div>
+
+    <!-- KEBABS -->
+    <div id="ms-kebabs" class="menu-section active">
+      <div class="mi"><div class="mi-info"><h4>Rollo Solo Carne</h4><p>Rollo de pan con carne de ternera al espeto, salsas y verduras</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">6,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Rollo Pollo</h4><p>Rollo tierno con pollo marinado, lechuga, tomate y salsa de la casa</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Rollo Ternera</h4><p>Rollo con ternera al espeto, cebolla, pepino y salsas a elegir</p></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pan Pita de Pollo</h4><p>Pita crujiente rellena de pollo asado con verduras frescas</p></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pan Pita Mixto</h4><p>Pita con combinación de pollo y ternera — lo mejor de los dos</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">5,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pan Pita Solo Carne</h4><p>Pita generosa con ternera al espeto, salsas y guarnición</p></div><div class="mi-price">6,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pan Pita de Ternera</h4><p>Pita con ternera tierna, ensalada y salsa de yogur</p></div><div class="mi-price">5,00€</div></div>
+    </div>
+
+    <!-- TACOS -->
+    <div id="ms-tacos" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Taco Mixtos</h4><p>Tortilla con carne mixta, verduras, queso y salsa especial</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">6,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Taco de Pollo</h4><p>Tortilla blanda con pollo sazonado, lechuga, tomate y salsas</p></div><div class="mi-price">6,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Taco de Ternera</h4><p>Tortilla con ternera al espeto, cebolla asada y aliños</p></div><div class="mi-price">6,00€</div></div>
+    </div>
+
+    <!-- PIZZAS 33cm -->
+    <div id="ms-pizzas33" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Pizza King (33cm)</h4><p>La especialidad de la casa — nuestra pizza signature</p><div class="mi-tags"><span class="tag tag-star">⭐ Signature</span></div></div><div class="mi-price">9,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Hanibal (33cm)</h4><p>La más contundente del menú — para los grandes apetitos</p><div class="mi-tags"><span class="tag tag-hot">🔥 Especial</span></div></div><div class="mi-price">9,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Calzone (33cm)</h4><p>Pizza cerrada rellena de mozzarella, jamón y bechamel</p></div><div class="mi-price">8,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza 4 Estaciones (33cm)</h4><p>Clásica italiana con cuatro zonas: jamón, alcachofas, champiñones y aceitunas</p></div><div class="mi-price">8,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Bacon (33cm)</h4><p>Tomate, mozzarella, bacon, champiñones y orégano</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Caprichosa (33cm)</h4><p>Tomate, mozzarella, jamón, champiñones, huevo y orégano</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Barbacoa (33cm)</h4><p>Pollo, salsa BBQ, cebolla y mozzarella abundante</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Kebab (33cm)</h4><p>Carne de kebab, salsa especial, cebolla y mozzarella derretida</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Kebab con Patata (33cm)</h4><p>Kebab + patatas al horno sobre base de pizza — saciante</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza 4 Quesos (33cm)</h4><p>Cuatro quesos fundidos sobre base de tomate</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Vegetal (33cm)</h4><p>Pimientos, champiñones, cebolla, aceitunas y rúcula</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Hawaiana (33cm)</h4><p>Jamón, piña y mozzarella — clásica tropical</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Margarita (33cm)</h4><p>Tomate, mozzarella fresca y orégano — la base perfecta</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">6,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Peperoni (33cm)</h4><p>Pepperoni picante, tomate y mozzarella extra</p><div class="mi-tags"><span class="tag tag-hot">🔥 Picante</span></div></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Tropical (33cm)</h4><p>Sabores frescos y tropicales — combinación especial de la casa</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Primavera (33cm)</h4><p>Verduras de temporada, mozzarella y hierbas frescas</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Neptuna (33cm)</h4><p>Atún, cebolla, aceitunas y alcaparras sobre base de tomate</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Atún (33cm)</h4><p>Tomate, mozzarella, atún y cebolla — sencilla y sabrosa</p></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Reina (33cm)</h4><p>Jamón cocido, champiñones y mozzarella — la favorita</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Boloñesa (33cm)</h4><p>Carne picada, tomate especiado y queso fundido</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Campesina (33cm)</h4><p>Jamón serrano, champiñones, cebolla y pimientos rustidos</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Borromea (33cm)</h4><p>Combinación especial al estilo de la casa</p></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Cabrá (33cm)</h4><p>Queso de cabra, pera, nueces y miel sobre base blanca</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Samoa (33cm)</h4><p>Pollo, salsa de soja, pimientos y queso fundido al horno</p></div><div class="mi-price">7,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Valdostana (33cm)</h4><p>Jamón, queso fonduta y trufa negra</p></div><div class="mi-price">8,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Alison (33cm)</h4><p>Pollo, bacon, nata y champiñones — cremosa y contundente</p></div><div class="mi-price">8,00€</div></div>
+    </div>
+
+    <!-- PIZZAS 40cm -->
+    <div id="ms-pizzas40" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Pizza Margarita (40cm)</h4><p>La clásica en formato grande — para compartir</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">12,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza 4 Quesos (40cm)</h4><p>Gran formato con cuatro quesos fundidos</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">14,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Peperoni (40cm)</h4><p>Pepperoni en abundancia — formato familiar</p><div class="mi-tags"><span class="tag tag-hot">🔥 Picante</span></div></div><div class="mi-price">14,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Barbacoa (40cm)</h4><p>BBQ grande para compartir — pollo y cebolla</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">15,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Caprichosa (40cm)</h4><p>La caprichosa en grande — perfecta para grupos</p></div><div class="mi-price">15,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza Tropical (40cm)</h4><p>Los sabores tropicales en formato familiar</p></div><div class="mi-price">15,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Pizza 4 Estaciones (40cm)</h4><p>La italiana clásica en gran formato</p></div><div class="mi-price">16,00€</div></div>
+    </div>
+
+    <!-- ENTRANTES -->
+    <div id="ms-entrantes" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Alitas de Pollo Rebozadas (5 uds.)</h4><p>Crujientes por fuera, jugosas por dentro — con salsa a elegir</p><div class="mi-tags"><span class="tag tag-star">⭐ Popular</span></div></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Nuggets de Pollo (5 uds.)</h4><p>Nuggets tiernos de pollo con rebozado crujiente</p></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Palomitas de Pollo (10 uds.)</h4><p>Bocaditos crujientes de pollo — snack perfecto</p></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Jalapeños</h4><p>Jalapeños rebozados y fritos — para los valientes</p><div class="mi-tags"><span class="tag tag-hot">🔥 Picante</span></div></div><div class="mi-price">5,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Patatas Fritas</h4><p>Fritas doradas y crujientes, al punto de sal</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">2,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Patatas Bravas</h4><p>Con salsa picante casera — el clásico español</p><div class="mi-tags"><span class="tag tag-hot">🔥 Picante</span><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">3,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Patatas Deluxe</h4><p>Patatas especiadas con hierbas — premium</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">3,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Patatas Especial</h4><p>Combinación de patatas con salsas y toppings especiales</p></div><div class="mi-price">4,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Aros de Cebolla (8 uds.)</h4><p>Cebolla dulce rebozada y frita, bien crujiente</p><div class="mi-tags"><span class="tag tag-veg">🌿 Veggie</span></div></div><div class="mi-price">3,50€</div></div>
+    </div>
+
+    <!-- SALSAS -->
+    <div id="ms-salsas" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Salsa de la Casa</h4><p>La salsa secreta de The King — receta propia</p><div class="mi-tags"><span class="tag tag-star">⭐ Exclusiva</span></div></div><div class="mi-price">1,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Salsa Yogur</h4><p>Yogur natural cremoso con hierbas frescas</p></div><div class="mi-price">0,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Salsa Barbacoa</h4><p>BBQ ahumado al estilo americano</p></div><div class="mi-price">0,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Salsa Picante</h4><p>Para los que buscan el picante extra</p><div class="mi-tags"><span class="tag tag-hot">🔥 Picante</span></div></div><div class="mi-price">0,50€</div></div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div id="ms-bebidas" class="menu-section">
+      <div class="mi"><div class="mi-info"><h4>Coca Cola / Fanta / Sprite (33cl)</h4><p>Lata fría · Naranja, Limón, Cola</p></div><div class="mi-price">1,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Coca Cola Zero (33cl)</h4><p>Sin azúcar, todo el sabor</p></div><div class="mi-price">1,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Heineken 0.0% (33cl)</h4><p>Cerveza sin alcohol</p></div><div class="mi-price">1,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Amstel Radler 0.0% (33cl)</h4><p>Cerveza con limón, sin alcohol</p></div><div class="mi-price">1,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Nestea (33cl)</h4><p>Té frío · Original o Maracuyá</p></div><div class="mi-price">2,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Aquarius (33cl)</h4><p>Naranja o Limón</p></div><div class="mi-price">2,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Monster Energy (500ml)</h4><p>Original o Mango — para el boost</p></div><div class="mi-price">2,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>PowerKing (25cl)</h4><p>Bebida energética</p></div><div class="mi-price">2,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Toro Loco / Toro Loco Coco (500ml)</h4><p>Energética clásica o de coco</p></div><div class="mi-price">1,50€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Agua (33cl / 1,5L)</h4><p>Agua fría · 33cl o 1,5L familiar</p></div><div class="mi-price">2,00€ / 3,00€</div></div>
+      <div class="mi"><div class="mi-info"><h4>Refrescos 2L</h4><p>Coca Cola, Fanta, Zero · para llevar o compartir</p></div><div class="mi-price">2,50€–3,00€</div></div>
+    </div>
+
+    <p style="margin-top:24px;font-size:12px;color:var(--muted);">* Precios de la carta oficial. IVA incluido. Consulta disponibilidad estacional.</p>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Pedir Online</span>
+      <h2 class="section-title">A tu puerta <em>en minutos</em></h2>
+    </div>
+    <div class="delivery-row reveal">
+      <a href="https://glovoapp.com/es/es/gandia/stores/king-kebab-pizzeria-gan" target="_blank" class="d-card">
+        <div class="d-ic">🛵</div>
+        <h4>Glovo</h4>
+        <p>Entrega rápida en tu zona</p>
+      </a>
+      <a href="https://www.ubereats.com/es-en/store/the-king-premium-quality-pizzeria-kebab-bellreguard/cS51HkR1Rp2pw_aahyyplA" target="_blank" class="d-card">
+        <div class="d-ic">📦</div>
+        <h4>Uber Eats</h4>
+        <p>Pedido con seguimiento online</p>
+      </a>
+      <a href="tel:+34632418730" class="d-card">
+        <div class="d-ic">📞</div>
+        <h4>Llamada directa</h4>
+        <p>+34 632 41 87 30</p>
+      </a>
+      <a href="https://maps.google.com/?q=The+King+Pizzeria+Kebab+Bellreguard" target="_blank" class="d-card">
+        <div class="d-ic">🏃</div>
+        <h4>Recogida en local</h4>
+        <p>Av. de la Mar 17 · Sin esperas</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QR -->
+<section id="qr">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Códigos QR</span>
+      <h2 class="section-title">Escanea <em>y listo</em></h2>
+      <p class="section-sub">Imprime estos QR en el local. Tus clientes ven la carta y dejan reseñas con un solo escaneo.</p>
+    </div>
+    <div class="qr-wrap reveal">
+      <div class="qr-card gold">
+        <h3>🌯 Carta Digital</h3>
+        <div class="qr-box" id="qr-carta"></div>
+        <p>Escanea para acceder a la carta completa con precios. Perfecto para mesas, mostrador y redes sociales.</p>
+        <button class="qr-dl" onclick="dlQR('qr-carta','carta-the-king-bellreguard')">⬇ Descargar QR Carta</button>
+      </div>
+      <div class="qr-card red">
+        <h3>⭐ Reseña en Google</h3>
+        <div class="qr-box" id="qr-reviews"></div>
+        <p>Dirige a tus clientes directamente a Google Reviews. Más reseñas = más visibilidad = más clientes.</p>
+        <button class="qr-dl" onclick="dlQR('qr-reviews','resenas-google-the-king')">⬇ Descargar QR Reseñas</button>
+      </div>
+    </div>
+    <div style="margin-top:32px;padding:28px;background:var(--card);border:1px solid var(--border);border-radius:6px" class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;color:var(--gold)">📋 Cómo usar los QR en el local</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:2">
+        1. Descarga el PNG con el botón · 2. Imprime en papel 10×10cm (adhesivo de mesa) o A5 de pared · 
+        3. Plastifica para mayor durabilidad · 4. El QR de reseñas ponlo en la caja y a la salida
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" style="background:#0A0806">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Opiniones</span>
+      <h2 class="section-title">Lo que dicen <em>nuestros clientes</em></h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Very friendly staff. Food is to die for! Also they make it with care, not in a rush."</p><div class="rev-author">— Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Muy buen servicio, los trabajadores son muy simpáticos. La comida está perfectamente hecha."</p><div class="rev-author">— Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★</div><p class="rev-text">"Personal muy amigable. A veces hay que esperar un poco pero merece la pena. Buen sitio para comer."</p><div class="rev-author">— M. Fard · Google</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"El pan del kebab está muy rico, los rollos son espectaculares. Lo recomiendo 100%."</p><div class="rev-author">— Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Opciones vegetarianas también. Entienden las alergias y lo tienen todo muy cuidado."</p><div class="rev-author">— Google Review</div></div>
+      <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><p class="rev-text">"Recomendado 100% por todos los clientes de Glovo. El mejor kebab de la zona de Gandía."</p><div class="rev-author">— Glovo</div></div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="https://maps.google.com/?cid=12507426640590823011" target="_blank" class="btn-gold">⭐ Dejar Reseña en Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- HORARIOS -->
+<section id="horarios">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">Horario</span>
+      <h2 class="section-title">Cuándo <em>encontrarnos</em></h2>
+    </div>
+    <div class="hours-grid reveal">
+      <div>
+        <div class="h-row"><span class="day">Lunes</span><span class="time">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Martes</span><span class="time">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Miércoles</span><span class="time">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Jueves</span><span class="time">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Viernes</span><span class="time late">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Sábado</span><span class="time late">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <div class="h-row"><span class="day">Domingo</span><span class="time">12:00 – 16:00 / 18:00 – 00:00</span></div>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted)">⚠️ Horario orientativo. Confirma por teléfono: <a href="tel:+34632418730" style="color:var(--gold)">+34 632 41 87 30</a></p>
+      </div>
+      <div class="map-box">
+        <iframe
+          src="https://maps.google.com/maps?q=38.9466789,-0.1620544&z=16&output=embed"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo">👑 THE KING</div>
+      <p>Pizzería Kebab Premium en Bellreguard, Valencia. Cocina con ingredientes frescos, sabores auténticos y atención de primera.</p>
+      <p style="margin-top:12px;font-size:12px;color:var(--muted)">100% recomendado en Glovo · Bellreguard, Valencia</p>
+    </div>
+    <div class="foot-col">
+      <h4>Carta</h4>
+      <ul>
+        <li><a href="#carta">🌯 Kebabs</a></li>
+        <li><a href="#carta">🌮 Tacos</a></li>
+        <li><a href="#carta">🍕 Pizzas 33cm</a></li>
+        <li><a href="#carta">🍕 Pizzas 40cm</a></li>
+        <li><a href="#carta">🍟 Entrantes</a></li>
+        <li><a href="#carta">🥤 Bebidas</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><span>📍 Av. de la Mar 17, Bajo</span></li>
+        <li><span>46713 Bellreguard, Valencia</span></li>
+        <li><a href="tel:+34632418730">📞 632 41 87 30</a></li>
+        <li><a href="https://glovoapp.com" target="_blank">🛵 Glovo</a></li>
+        <li><a href="https://www.ubereats.com" target="_blank">📦 Uber Eats</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 The King Pizzería Kebab · Bellreguard</span>
+    <span>Desarrollado por <strong style="color:var(--gold)">Monster Digital</strong></span>
+  </div>
+</footer>
+
+<script>
+// MENU TABS
+function showTab(id, btn) {
+  document.querySelectorAll('.menu-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.m-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('ms-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// QR GENERATION
+document.addEventListener('DOMContentLoaded', () => {
+  const base = window.location.href.split('#')[0];
+
+  new QRCode(document.getElementById('qr-carta'), {
+    text: base + '#carta',
+    width: 164, height: 164,
+    colorDark: '#0C0A07', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // Google Reviews URL for The King Bellreguard
+  new QRCode(document.getElementById('qr-reviews'), {
+    text: 'https://maps.google.com/?cid=12507426640590823011',
+    width: 164, height: 164,
+    colorDark: '#B5272A', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+});
+
+// DOWNLOAD QR
+function dlQR(id, name) {
+  const c = document.getElementById(id).querySelector('canvas');
+  if (!c) { alert('Espera un momento, generando QR...'); return; }
+  const a = document.createElement('a');
+  a.download = name + '.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
